@@ -1,5 +1,13 @@
 # Spring Framework 6: Beginner to Guru
 
+[![Maven Build](https://github.com/dboeckli/spring-6-auth-server/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-auth-server/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-auth-server&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-auth-server)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-auth-server&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-auth-server)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-auth-server&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-auth-server)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-auth-server&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-auth-server)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-auth-server&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-auth-server)
+
 ## spring-6-auth-server
 
 ```mermaid
@@ -43,7 +51,7 @@ sbx MCP gateway (`--static-mcp idea,k8s,docker`).
 Initial setup (one-time, allow sandbox kit sources):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start the sandbox (usually from PowerShell):
@@ -181,3 +189,7 @@ kubectl run busybox-test --rm -it --image=busybox:1.36 --namespace=spring-6-auth
 
 You can use the actuator rest call to verify via port 30900
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
