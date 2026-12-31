@@ -4,10 +4,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.*;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Base64;
-import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,7 +16,7 @@ class TokenRequestIT {
     @LocalServerPort
     private int port;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.builder().build();
 
     private static final String CLIENT_ID = "messaging-client";
 
@@ -32,15 +31,16 @@ class TokenRequestIT {
     void testClientCredentialsTokenRequest() {
         String tokenUrl = "http://localhost:" + port + "/oauth2/token";
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.set("Authorization", "Basic " + AUTHORIZATION);
-
         String body = "grant_type=" + GRANT_TYPE + "&scope=message.read";
 
-        HttpEntity<String> entity = new HttpEntity<>(body, headers);
-        ResponseEntity<String> response = restTemplate.exchange(tokenUrl, HttpMethod.POST, entity, String.class);
+        ResponseEntity<String> response = restClient.post()
+            .uri(tokenUrl)
+            .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+            .accept(MediaType.APPLICATION_JSON)
+            .header(HttpHeaders.AUTHORIZATION, "Basic " + AUTHORIZATION)
+            .body(body)
+            .retrieve()
+            .toEntity(String.class);
 
         assertAll(() -> assertEquals(HttpStatus.OK, response.getStatusCode()),
                 () -> assertTrue(response.getHeaders().getContentType().toString().startsWith("application/json")),

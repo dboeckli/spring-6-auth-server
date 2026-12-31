@@ -25,7 +25,7 @@ the RSA JWK (`SecurityConfig`) — no DB is required (H2/jdbc deps are unused). 
 ## Test conventions
 
 - `*Test` = `@SpringBootTest` + MockMvc; `*IT` = `@SpringBootTest(RANDOM_PORT)` doing real HTTP
-  (`RestTemplate`).
+  (`RestClient`).
 - `TestClassOrderer` (wired via `src/test/resources/junit-platform.properties`) forces `*IT`
   classes to run after `*Test` classes.
 
